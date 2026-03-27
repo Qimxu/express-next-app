@@ -1,0 +1,392 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   ExpressNext Theme — Pink × Blue (Cotton Candy Tech)
+   Pink (#f472b6, #ec4899) → Blue (#38bdf8, #0ea5e9)
+   粉蓝融合：温暖与活力并存的科技感
+   ───────────────────────────────────────────── */
+:root {
+  /* Base Colors */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+  --border: #27272a;
+
+  /* Brand Colors - Pink + Blue with gradient transition */
+  --express-pink: #f472b6;
+  --express-pink-dark: #ec4899;
+  --express-rose: #fb7185;
+  --next-blue: #38bdf8;
+  --next-blue-dark: #0ea5e9;
+  --next-sky: #7dd3fc;
+  --accent: #22c55e;
+
+  /* Semantic aliases */
+  --neon-pink: #f9a8d4;
+  --neon-rose: #fda4af;
+  --neon-blue: #7dd3fc;
+  --neon-sky: #38bdf8;
+
+  /* Semantic Colors */
+  --error: #f87171;
+  --error-light: #fca5a5;
+  --success: #4ade80;
+  --warning: #fbbf24;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  /* Spacing System (8px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* ─── Base ─────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+}
+
+::selection {
+  background: linear-gradient(135deg, oklch(0.75 0.15 350 / 0.4), oklch(0.75 0.15 220 / 0.4));
+  color: white;
+}
+
+/* Hide scrollbar */
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Background Grid ──────────────────────── */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(oklch(0.75 0.15 350 / 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.75 0.15 220 / 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── Tech Gradient Background ───────── */
+.bg-gradient-tech {
+  background: linear-gradient(135deg, oklch(0.75 0.15 350 / 0.06) 0%, oklch(0.75 0.12 330 / 0.05) 50%, oklch(0.75 0.15 220 / 0.06) 100%);
+}
+
+/* ─── Border Gradient ──────────────────────── */
+.border-gradient-tech {
+  border-image: linear-gradient(135deg, #f472b6, #ec4899, #38bdf8) 1;
+}
+
+/* ─── Glow Effects ─────────────────────────── */
+.glow-pink {
+  box-shadow: 0 0 20px oklch(0.75 0.15 350 / 0.5);
+}
+
+.glow-rose {
+  box-shadow: 0 0 20px oklch(0.75 0.12 10 / 0.5);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px oklch(0.75 0.15 220 / 0.5);
+}
+
+.glow-tech {
+  box-shadow:
+    0 0 20px oklch(0.75 0.15 350 / 0.4),
+    0 0 40px oklch(0.75 0.12 330 / 0.3),
+    0 0 60px oklch(0.75 0.15 220 / 0.2);
+}
+
+/* ─── Gradient Text ────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #f472b6 0%, #ec4899 30%, #38bdf8 70%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-pink {
+  background: linear-gradient(135deg, #fb7185 0%, #f472b6 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 50%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Text Glow ────────────────────────────── */
+.text-glow-pink {
+  text-shadow:
+    0 0 10px oklch(0.75 0.15 350 / 0.9),
+    0 0 20px oklch(0.75 0.15 350 / 0.5),
+    0 0 40px oklch(0.75 0.15 350 / 0.25);
+}
+
+.text-glow-rose {
+  text-shadow:
+    0 0 10px oklch(0.75 0.12 10 / 0.9),
+    0 0 20px oklch(0.75 0.12 10 / 0.5);
+}
+
+.text-glow-blue {
+  text-shadow:
+    0 0 10px oklch(0.75 0.15 220 / 0.9),
+    0 0 20px oklch(0.75 0.15 220 / 0.5);
+}
+
+.text-glow-sky {
+  text-shadow:
+    0 0 10px oklch(0.75 0.12 200 / 0.9),
+    0 0 20px oklch(0.75 0.12 200 / 0.5);
+}
+
+/* ─── Primary Button (Pink-Blue Gradient) ──────── */
+.btn-cyber {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(135deg, #f472b6 0%, #ec4899 40%, #38bdf8 100%);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: 1rem;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+  cursor: pointer;
+  box-shadow:
+    0 0 20px oklch(0.75 0.15 350 / 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.btn-cyber:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 32px oklch(0.75 0.15 350 / 0.5),
+    0 0 64px oklch(0.75 0.12 330 / 0.4),
+    0 0 96px oklch(0.75 0.15 220 / 0.3),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.1);
+}
+
+.btn-cyber:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-cyber:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── Secondary Button (Ghost) ────────────── */
+.btn-cyber-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(135deg, oklch(0.75 0.15 350 / 0.06), oklch(0.75 0.15 220 / 0.06));
+  color: #f472b6;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border: 1px solid oklch(0.75 0.15 350 / 0.3);
+  border-radius: 1rem;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.btn-cyber-outline:hover {
+  background: linear-gradient(135deg, oklch(0.75 0.15 350 / 0.12), oklch(0.75 0.15 220 / 0.12));
+  border-color: oklch(0.75 0.15 330 / 0.5);
+  color: white;
+  box-shadow: 0 0 24px oklch(0.75 0.15 350 / 0.3);
+}
+
+/* ─── Glassmorphism Card ───────────────────── */
+.card-cyber {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.4s var(--ease-out-expo);
+  border-radius: 1.5rem;
+}
+
+.card-cyber:hover {
+  background: linear-gradient(135deg, oklch(0.75 0.15 350 / 0.05) 0%, oklch(0.75 0.12 330 / 0.03) 50%, oklch(0.75 0.15 220 / 0.05) 100%);
+  border-color: oklch(0.75 0.15 350 / 0.3);
+  box-shadow:
+    0 0 30px oklch(0.75 0.15 350 / 0.15),
+    0 0 60px oklch(0.75 0.12 330 / 0.1),
+    0 0 90px oklch(0.75 0.15 220 / 0.08),
+    0 20px 40px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ─── Input ────────────────────────────────── */
+.input-cyber {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  border-radius: 0.875rem;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.input-cyber:focus {
+  outline: none;
+  border-color: oklch(0.75 0.15 350 / 0.55);
+  box-shadow: 0 0 0 3px oklch(0.75 0.15 350 / 0.1);
+}
+
+.input-cyber::placeholder {
+  color: #71717a;
+}
+
+/* ─── Label ────────────────────────────────── */
+.label-cyber {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #f472b6;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+/* ─── Animations ───────────────────────────── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 6px var(--express-pink);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow:
+      0 0 18px var(--express-pink),
+      0 0 36px oklch(0.75 0.15 350 / 0.3);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s var(--ease-out-expo) both;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+.animate-spin-reverse {
+  animation: spin-reverse 15s linear infinite;
+}
+
+/* ─── Reduced Motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Delay utilities */
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
